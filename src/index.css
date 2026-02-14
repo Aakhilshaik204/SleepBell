@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;500;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-night-950: #020204;
+  --color-night-900: #050A18;
+  --color-night-800: #0A1226;
+  --color-night-700: #14203D;
+
+  --color-gold-300: #FFE580;
+  --color-gold-400: #FFD700;
+  --color-gold-500: #E6C200;
+
+  --color-starlight-100: #FFFFFF;
+  --color-starlight-200: #E0E7FF;
+
+  /* Fonts */
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Animations */
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-night-900 text-starlight-200 font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+
+  .bg-glass {
+    @apply bg-night-800/50 backdrop-blur-md border border-white/5;
+  }
+}
