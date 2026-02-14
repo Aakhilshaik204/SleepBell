@@ -5,7 +5,7 @@ import DreamCard from './DreamCard';
 import UserProfileModal from '../profile/UserProfileModal';
 import { AnimatePresence, motion } from 'framer-motion';
 
-const DreamFeed = () => {
+const DreamFeed = ({ onDreamClick }) => {
     const [dreams, setDreams] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
@@ -89,6 +89,7 @@ const DreamFeed = () => {
                                     dream={dream}
                                     onResonate={handleResonate}
                                     onProfileClick={() => handleProfileClick(dream)}
+                                    onDreamClick={onDreamClick}
                                 />
                             ))}
                         </motion.div>

@@ -82,8 +82,30 @@ router.post('/:id/comments', async (req, res) => {
 
 // POST save a dream (Mock implementation for now)
 router.post('/:id/save', async (req, res) => {
-    // In a real app, we would add this dream ID to the user's 'savedDreams' array.
-    res.json({ message: 'Dream saved' });
+    const { userId } = req.body; // Expect userId in body
+    if (!userId) return res.status(401).json({ message: "Unauthorized" });
+
+    try {
+        const user = await require('../models/User').findById(userId);
+        if (!user) return res.status(404).json({ message: "User not found" });
+
+        const dreamId = req.params.id;
+        const index = user.favorites.indexOf(dreamId);
+
+        if (index === -1) {
+            // Add to favorites
+            user.favorites.push(dreamId);
+            await user.save();
+            res.json({ message: 'Dream saved', saved: true });
+        } else {
+            // Remove from favorites
+            user.favorites.splice(index, 1);
+            await user.save();
+            res.json({ message: 'Dream unsaved', saved: false });
+        }
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
 });
 
 module.exports = router;

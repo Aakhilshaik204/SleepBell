@@ -4,10 +4,21 @@ import DreamFeed from '../components/dream-wall/DreamFeed';
 import { useAuth } from '../contexts/AuthContext';
 import { Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import DreamDetailModal from '../components/dream-wall/DreamDetailModal';
+import { api } from '../services/api';
 
 const DreamWall = () => {
     const { profile } = useAuth();
     const navigate = useNavigate();
+    const [selectedDream, setSelectedDream] = useState(null);
+
+    const handleResonate = async (dreamId) => {
+        try {
+            await api.resonateDream(dreamId);
+        } catch (error) {
+            console.error("Failed to resonate", error);
+        }
+    };
 
     return (
         <div className="container mx-auto px-4 py-8 relative">
@@ -36,7 +47,16 @@ const DreamWall = () => {
                 </p>
             </div>
 
-            <DreamFeed />
+            <DreamFeed onDreamClick={setSelectedDream} />
+
+            {/* Modal */}
+            {selectedDream && (
+                <DreamDetailModal
+                    dream={selectedDream}
+                    onClose={() => setSelectedDream(null)}
+                    onResonate={handleResonate}
+                />
+            )}
 
             {/* Floating Action Button */}
             <motion.button

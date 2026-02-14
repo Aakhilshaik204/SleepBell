@@ -205,6 +205,16 @@ const ProfilePage = () => {
                         <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500" />
                     )}
                 </button>
+                <button
+                    onClick={() => setActiveTab('favorites')}
+                    className={`pb-4 text-sm font-bold uppercase tracking-widest transition-colors relative ${activeTab === 'favorites' ? 'text-gold-300' : 'text-starlight-200/40 hover:text-starlight-200'
+                        }`}
+                >
+                    Favorites ({userData.favorites?.length || 0})
+                    {activeTab === 'favorites' && (
+                        <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500" />
+                    )}
+                </button>
             </div>
 
             {/* Tab Content */}
@@ -237,7 +247,7 @@ const ProfilePage = () => {
                             </div>
                         )}
                     </motion.div>
-                ) : (
+                ) : activeTab === 'compass' ? (
                     <motion.div
                         key="compass"
                         initial={{ opacity: 0, y: 10 }}
@@ -264,6 +274,27 @@ const ProfilePage = () => {
                         ) : (
                             <div className="col-span-full text-center py-20 text-starlight-200/30 font-light italic">
                                 "Walking this path alone, for now..."
+                            </div>
+                        )}
+                    </motion.div>
+                ) : (
+                    <motion.div
+                        key="favorites"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="grid gap-6"
+                    >
+                        {userData.favorites?.length > 0 ? (
+                            userData.favorites.map(dream => (
+                                <DreamCard key={dream._id} dream={dream} />
+                            ))
+                        ) : (
+                            <div className="flex flex-col items-center justify-center py-20 text-starlight-200/30 gap-4">
+                                <Star size={32} className="text-starlight-200/20" />
+                                <p className="font-light italic">
+                                    No stars collected yet.
+                                </p>
                             </div>
                         )}
                     </motion.div>

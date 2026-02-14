@@ -34,7 +34,11 @@ router.post('/heartbeat', async (req, res) => {
 router.get('/:id', async (req, res) => {
     try {
         const user = await User.findById(req.params.id)
-            .populate('friends', 'username avatar nightName');
+            .populate('friends', 'username avatar nightName')
+            .populate({
+                path: 'favorites',
+                populate: { path: 'author', select: 'username avatar nightName' }
+            });
 
         if (!user) {
             return res.status(404).json({ message: 'User not found' });

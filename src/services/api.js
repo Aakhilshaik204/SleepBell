@@ -39,8 +39,15 @@ export const api = {
     },
     // Favorites
     saveDream: async (dreamId) => {
+        // We need userId. For now, let's assume the component passes it or we get it from local storage?
+        // api.js doesn't access context. Best to pass it as arg, or get from localStorage.
+        const stored = localStorage.getItem('sleepbell_user');
+        const userId = stored ? JSON.parse(stored)._id : null;
+
         const res = await fetch(`${API_URL}/dreams/${dreamId}/save`, {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId }),
         });
         if (!res.ok) throw new Error('Failed to save dream');
         return res.json();

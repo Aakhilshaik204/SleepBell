@@ -6,7 +6,7 @@ import { api } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-const DreamCard = ({ dream, onResonate, onProfileClick }) => {
+const DreamCard = ({ dream, onResonate, onProfileClick, onDreamClick }) => {
     const [resonated, setResonated] = useState(false);
     const [saved, setSaved] = useState(false);
     const [likesCount, setLikesCount] = useState(dream.resonates || 0);
@@ -28,7 +28,8 @@ const DreamCard = ({ dream, onResonate, onProfileClick }) => {
     const avatarDisplay = dream.author?.avatar || dream.authorAvatar;
     const authorId = dream.author?._id || dream.author || dream.authorUid;
 
-    const handleResonate = () => {
+    const handleResonate = (e) => {
+        e.stopPropagation();
         if (!resonated) {
             onResonate(dream._id || dream.id);
             setResonated(true);
@@ -47,7 +48,8 @@ const DreamCard = ({ dream, onResonate, onProfileClick }) => {
         }
     };
 
-    const toggleComments = async () => {
+    const toggleComments = async (e) => {
+        e.stopPropagation();
         setIsExpanded(!isExpanded);
         if (!isExpanded && comments.length === 0) {
             setLoadingComments(true);
@@ -107,10 +109,13 @@ const DreamCard = ({ dream, onResonate, onProfileClick }) => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             layout
-            className={`rounded-2xl bg-night-900/60 border border-gold-500/10 overflow-hidden relative group backdrop-blur-md transition-all duration-500 ${isExpanded ? 'ring-1 ring-gold-500/30' : 'hover:border-gold-500/30'}`}
+            onClick={() => onDreamClick && onDreamClick(dream)}
+            className={`rounded-2xl bg-night-900/60 border border-gold-500/10 overflow-hidden relative group backdrop-blur-md transition-all duration-500 cursor-pointer ${isExpanded ? 'ring-1 ring-gold-500/30' : 'hover:border-gold-500/30'}`}
         >
+
+
             {/* Header */}
-            <div className="p-4 flex items-center justify-between border-b border-white/5 bg-white/5">
+            <div className="p-4 flex items-center justify-between border-b border-white/5 bg-white/5 relative z-10">
                 <button
                     onClick={handleProfileNavigation}
                     className="flex items-center gap-3 text-left group/profile"
@@ -166,7 +171,7 @@ const DreamCard = ({ dream, onResonate, onProfileClick }) => {
             </div>
 
             {/* Actions */}
-            <div className="px-4 py-3 flex items-center justify-between bg-black/20">
+            <div className="px-4 py-3 flex items-center justify-between bg-black/20 relative z-10">
                 <div className="flex items-center gap-4">
                     <button
                         onClick={handleResonate}
@@ -200,7 +205,7 @@ const DreamCard = ({ dream, onResonate, onProfileClick }) => {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden bg-black/40 border-t border-gold-500/10"
+                        className="overflow-hidden bg-black/40 border-t border-gold-500/10 relative z-10"
                     >
                         <div className="p-4 space-y-4">
                             {/* Scrollable List */}
